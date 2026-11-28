@@ -4,6 +4,10 @@ import {
   AvatarImagePreview,
   AvatarInitialsPreview,
   AvatarSizesPreview,
+  ButtonDisabledLoadingPreview,
+  ButtonSizesPreview,
+  ButtonVariantsPreview,
+  ButtonWithIconPreview,
 } from "./previews.tsx"
 
 export type CanvasItem = {
@@ -52,5 +56,41 @@ export const canvasItems: readonly CanvasItem[] = [
     width: 200,
     height: 112,
     Preview: AvatarGroupPreview,
+  },
+  {
+    id: "button-variants",
+    name: "Button · variants",
+    x: 64,
+    y: 544,
+    width: 304,
+    height: 188,
+    Preview: ButtonVariantsPreview,
+  },
+  {
+    id: "button-sizes",
+    name: "Button · sizes",
+    x: 456,
+    y: 544,
+    width: 408,
+    height: 128,
+    Preview: ButtonSizesPreview,
+  },
+  {
+    id: "button-with-icon",
+    name: "Button · with icon",
+    x: 64,
+    y: 856,
+    width: 248,
+    height: 104,
+    Preview: ButtonWithIconPreview,
+  },
+  {
+    id: "button-disabled-loading",
+    name: "Button · disabled & loading",
+    x: 400,
+    y: 856,
+    width: 240,
+    height: 124,
+    Preview: ButtonDisabledLoadingPreview,
   },
 ]

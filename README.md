@@ -1,6 +1,10 @@
 # Prototyping canvas
 
-A quiet canvas for comparing live UI previews. The first set is an Avatar, built with shadcn/ui: an image, an initials fallback, the component sizes, and a stacked group. Nothing on the canvas is a real person. Portraits are generated geometric marks, and initials are placeholders.
+A quiet canvas for comparing live UI previews, built with shadcn/ui. Nothing on the canvas is a real person, and nothing sends a request.
+
+Avatar: an image, an initials fallback, the component sizes, and a stacked group. Portraits are generated geometric marks, and initials are placeholders.
+
+Button: the visual variants, the sizes (including the icon size), a label with an icon, and disabled and loading states. Labels are placeholders.
 
 Pan by dragging empty space, scrolling, holding Space while dragging, or using the middle mouse button. Pinch, or hold Control or Command while scrolling, to zoom. Arrow keys pan when the canvas itself is focused. Each preview’s name copies when you activate it. The grip beside the name moves that preview; arrow keys move it while the grip is focused. Fit shows every preview. Reset returns the camera to its home position and leaves the previews where you put them. The theme control switches the whole page between light and dark.
 
