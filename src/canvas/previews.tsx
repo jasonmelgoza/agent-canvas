@@ -1,3 +1,4 @@
+import { ArrowRight, LoaderCircle, Plus } from "lucide-react"
 import {
   Avatar,
   AvatarFallback,
@@ -5,6 +6,7 @@ import {
   AvatarGroupCount,
   AvatarImage,
 } from "@/components/ui/avatar"
+import { Button } from "@/components/ui/button"
 import { placeholderMark } from "./marks.ts"
 
 export function AvatarImagePreview() {
@@ -68,5 +70,86 @@ export function AvatarGroupPreview() {
       ))}
       <AvatarGroupCount>+2</AvatarGroupCount>
     </AvatarGroup>
+  )
+}
+
+const buttonVariantsPreview = [
+  { variant: "default", label: "default" },
+  { variant: "secondary", label: "secondary" },
+  { variant: "outline", label: "outline" },
+  { variant: "ghost", label: "ghost" },
+  { variant: "destructive", label: "destructive" },
+  { variant: "link", label: "link" },
+] as const
+
+export function ButtonVariantsPreview() {
+  return (
+    <div className="grid grid-cols-3 items-end gap-x-5 gap-y-4">
+      {buttonVariantsPreview.map((entry) => (
+        <div key={entry.variant} className="flex flex-col items-center gap-2">
+          <Button variant={entry.variant}>Action</Button>
+          <span className="text-[11px] leading-none text-muted-foreground">{entry.label}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+const buttonTextSizes = [
+  { size: "xs", label: "xs" },
+  { size: "sm", label: "sm" },
+  { size: "default", label: "default" },
+  { size: "lg", label: "lg" },
+] as const
+
+export function ButtonSizesPreview() {
+  return (
+    <div className="flex items-end gap-5">
+      {buttonTextSizes.map((entry) => (
+        <div key={entry.size} className="flex flex-col items-center gap-2">
+          <Button size={entry.size}>Label</Button>
+          <span className="text-[11px] leading-none text-muted-foreground">{entry.label}</span>
+        </div>
+      ))}
+      <div className="flex flex-col items-center gap-2">
+        <Button size="icon" aria-label="Add">
+          <Plus />
+        </Button>
+        <span className="text-[11px] leading-none text-muted-foreground">icon</span>
+      </div>
+    </div>
+  )
+}
+
+export function ButtonWithIconPreview() {
+  return (
+    <div className="flex items-center gap-3">
+      <Button>
+        <Plus data-icon="inline-start" />
+        Create
+      </Button>
+      <Button variant="outline">
+        Next
+        <ArrowRight data-icon="inline-end" />
+      </Button>
+    </div>
+  )
+}
+
+export function ButtonDisabledLoadingPreview() {
+  return (
+    <div className="flex items-end gap-5">
+      <div className="flex flex-col items-center gap-2">
+        <Button disabled>Save</Button>
+        <span className="text-[11px] leading-none text-muted-foreground">disabled</span>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <Button disabled aria-busy="true">
+          <LoaderCircle className="animate-spin" data-icon="inline-start" />
+          Saving
+        </Button>
+        <span className="text-[11px] leading-none text-muted-foreground">loading</span>
+      </div>
+    </div>
   )
 }
