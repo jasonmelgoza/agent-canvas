@@ -49,7 +49,7 @@ export function ItemName({ name }: { name: string }) {
     <span className="relative flex min-w-0 items-center">
       <button
         type="button"
-        className="group/name relative cursor-default bg-transparent p-0 text-left text-xs whitespace-nowrap text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group/name relative cursor-default bg-transparent p-0 text-left text-xs whitespace-nowrap text-muted-foreground outline-none before:absolute before:inset-x-0 before:bottom-0 before:h-10 before:content-[''] focus-visible:ring-2 focus-visible:ring-ring"
         aria-describedby="canvas-copy-help"
         onClick={() => {
           void copy()

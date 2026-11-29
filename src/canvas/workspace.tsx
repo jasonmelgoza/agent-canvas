@@ -94,7 +94,7 @@ function ThemeSelect({
       name="theme"
       aria-label="Theme"
       value={theme}
-      className="h-7 cursor-default rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="h-10 cursor-default rounded-lg border border-border bg-background px-2 text-xs text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
       onChange={(event) => {
         const next = event.target.value === "dark" ? "dark" : "light"
         setTheme(next)
@@ -228,11 +228,11 @@ export function Workspace() {
           <BoardWorld>
             {canvasItems.map((item) => (
               <BoardItem key={item.id} value={item.id}>
-                <div className="mb-1.5 flex items-center gap-1 select-none">
+                <div className="mb-2 flex items-center gap-1 select-none">
                   <ItemName name={item.name} />
                   <BoardHandle
                     aria-label={`Move ${item.name}`}
-                    className="grid size-7 shrink-0 cursor-default place-items-center rounded-sm text-muted-foreground outline-none touch-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                    className="relative grid size-7 shrink-0 cursor-default place-items-center rounded-sm text-muted-foreground outline-none touch-none transition-[background-color] duration-150 ease-out before:absolute before:top-1/2 before:left-0 before:h-10 before:w-10 before:-translate-y-1/2 before:content-[''] hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none"
                     label={item.name}
                     value={item.id}
                   >
@@ -255,7 +255,7 @@ export function Workspace() {
         <ThemeSelect initial={theme} onChange={onTheme} />
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center p-3">
-        <div className="pointer-events-auto flex max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-1 border border-border bg-background p-1">
+        <div className="pointer-events-auto flex max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-1.5 rounded-[20px] bg-background p-1 shadow-[var(--shadow-border)]">
           <BoardAction
             aria-label="Zoom out"
             className={buttonVariants({ variant: "ghost", size: "sm" })}

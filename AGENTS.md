@@ -6,6 +6,7 @@ Before using ui-sdk, follow the ui-sdk skill if it is installed, and read `node_
 
 - `create-canvas` in `.cursor/skills/create-canvas/SKILL.md` — follow it whenever you add or change the prototyping canvas.
 - `ui-sdk` in `.agents/skills/ui-sdk/SKILL.md` — follow it whenever you use `@ui-sdk/react` or `@ui-sdk/core`.
+- `make-interfaces-feel-better` in `.agents/skills/make-interfaces-feel-better/SKILL.md` — follow it for any UI work, including components, canvas chrome, styling, motion, and visual polish. Use its `full` review when no mode is given.
 
 ## Canvas
 
