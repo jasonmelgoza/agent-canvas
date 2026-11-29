@@ -7,6 +7,8 @@ import {
   AvatarImage,
 } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import { placeholderMark } from "./marks.ts"
 
 export function AvatarImagePreview() {
@@ -149,6 +151,126 @@ export function ButtonDisabledLoadingPreview() {
           Saving
         </Button>
         <span className="text-[11px] leading-none text-muted-foreground">loading</span>
+      </div>
+    </div>
+  )
+}
+
+export function InputPlaceholderValuePreview() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-2">
+        <Input
+          aria-label="Name"
+          autoComplete="off"
+          className="w-56"
+          id="input-name"
+          name="name"
+          placeholder="Name"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">placeholder</span>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <Input
+          aria-label="Filled name"
+          autoComplete="off"
+          className="w-56"
+          defaultValue="Field note"
+          id="input-filled-name"
+          name="filled-name"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">value</span>
+      </div>
+    </div>
+  )
+}
+
+export function InputDisabledInvalidPreview() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-2">
+        <Input
+          aria-label="Disabled name"
+          autoComplete="off"
+          className="w-56"
+          defaultValue="Locked"
+          disabled
+          id="input-disabled-name"
+          name="disabled-name"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">disabled</span>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <Input
+          aria-invalid="true"
+          aria-label="Invalid name"
+          autoComplete="off"
+          className="w-56"
+          defaultValue="Required"
+          id="input-invalid-name"
+          name="invalid-name"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">invalid</span>
+      </div>
+    </div>
+  )
+}
+
+export function TextareaPlaceholderValuePreview() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-2">
+        <Textarea
+          aria-label="Notes"
+          autoComplete="off"
+          className="w-64"
+          id="textarea-notes"
+          name="notes"
+          placeholder="Write a note"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">placeholder</span>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <Textarea
+          aria-label="Filled notes"
+          autoComplete="off"
+          className="w-64"
+          defaultValue="Kept in place."
+          id="textarea-filled-notes"
+          name="filled-notes"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">value</span>
+      </div>
+    </div>
+  )
+}
+
+export function TextareaDisabledInvalidPreview() {
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <div className="flex flex-col items-center gap-2">
+        <Textarea
+          aria-label="Disabled notes"
+          autoComplete="off"
+          className="w-64"
+          defaultValue="Locked note"
+          disabled
+          id="textarea-disabled-notes"
+          name="disabled-notes"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">disabled</span>
+      </div>
+      <div className="flex flex-col items-center gap-2">
+        <Textarea
+          aria-invalid="true"
+          aria-label="Invalid notes"
+          autoComplete="off"
+          className="w-64"
+          defaultValue="Needs a change."
+          id="textarea-invalid-notes"
+          name="invalid-notes"
+        />
+        <span className="text-[11px] leading-none text-muted-foreground">invalid</span>
       </div>
     </div>
   )

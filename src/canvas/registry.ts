@@ -8,6 +8,10 @@ import {
   ButtonSizesPreview,
   ButtonVariantsPreview,
   ButtonWithIconPreview,
+  InputDisabledInvalidPreview,
+  InputPlaceholderValuePreview,
+  TextareaDisabledInvalidPreview,
+  TextareaPlaceholderValuePreview,
 } from "./previews.tsx"
 
 export type CanvasItem = {
@@ -92,5 +96,41 @@ export const canvasItems: readonly CanvasItem[] = [
     width: 240,
     height: 124,
     Preview: ButtonDisabledLoadingPreview,
+  },
+  {
+    id: "input-placeholder-value",
+    name: "Input · placeholder & value",
+    x: 64,
+    y: 1104,
+    width: 280,
+    height: 160,
+    Preview: InputPlaceholderValuePreview,
+  },
+  {
+    id: "input-disabled-invalid",
+    name: "Input · disabled & invalid",
+    x: 400,
+    y: 1104,
+    width: 280,
+    height: 160,
+    Preview: InputDisabledInvalidPreview,
+  },
+  {
+    id: "textarea-placeholder-value",
+    name: "Textarea · placeholder & value",
+    x: 64,
+    y: 1384,
+    width: 320,
+    height: 216,
+    Preview: TextareaPlaceholderValuePreview,
+  },
+  {
+    id: "textarea-disabled-invalid",
+    name: "Textarea · disabled & invalid",
+    x: 440,
+    y: 1384,
+    width: 320,
+    height: 216,
+    Preview: TextareaDisabledInvalidPreview,
   },
 ]

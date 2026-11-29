@@ -66,6 +66,54 @@ test("mounts every button preview", () => {
   expect(saving.getAttribute("aria-busy")).toBe("true")
 })
 
+test("mounts every input and textarea preview", async () => {
+  const user = userEvent.setup()
+  render(<Workspace />)
+
+  for (const name of [
+    "Input · placeholder & value",
+    "Input · disabled & invalid",
+    "Textarea · placeholder & value",
+    "Textarea · disabled & invalid",
+  ]) {
+    expect(screen.getByRole("button", { name })).toBeTruthy()
+    expect(screen.getByRole("button", { name: `Move ${name}` })).toBeTruthy()
+  }
+
+  const name = screen.getByRole("textbox", { name: "Name" })
+  expect((name as HTMLInputElement).placeholder).toBe("Name")
+  expect(name.getAttribute("name")).toBe("name")
+  expect(name.id).toBe("input-name")
+  await user.type(name, "North")
+  expect((name as HTMLInputElement).value).toBe("North")
+
+  expect((screen.getByRole("textbox", { name: "Filled name" }) as HTMLInputElement).value).toBe(
+    "Field note",
+  )
+  const disabledName = screen.getByRole("textbox", { name: "Disabled name" })
+  expect((disabledName as HTMLInputElement).disabled).toBe(true)
+  expect(screen.getByRole("textbox", { name: "Invalid name" }).getAttribute("aria-invalid")).toBe(
+    "true",
+  )
+
+  const notes = screen.getByRole("textbox", { name: "Notes" })
+  expect((notes as HTMLTextAreaElement).placeholder).toBe("Write a note")
+  expect(notes.getAttribute("name")).toBe("notes")
+  expect(notes.id).toBe("textarea-notes")
+  await user.type(notes, "Hello")
+  expect((notes as HTMLTextAreaElement).value).toBe("Hello")
+
+  expect((screen.getByRole("textbox", { name: "Filled notes" }) as HTMLTextAreaElement).value).toBe(
+    "Kept in place.",
+  )
+  expect((screen.getByRole("textbox", { name: "Disabled notes" }) as HTMLTextAreaElement).disabled).toBe(
+    true,
+  )
+  expect(screen.getByRole("textbox", { name: "Invalid notes" }).getAttribute("aria-invalid")).toBe(
+    "true",
+  )
+})
+
 test("keeps saved avatar positions and shows new button previews", () => {
   localStorage.setItem(
     "prototyping-canvas:layout",
@@ -104,6 +152,40 @@ test("keeps saved avatar positions and shows new button previews", () => {
     expect((node as HTMLElement).style.left).toBe(`${item.x}px`)
     expect((node as HTMLElement).style.top).toBe(`${item.y}px`)
   }
+})
+
+test("shows new input and textarea previews when a saved layout predates them", () => {
+  localStorage.setItem(
+    "prototyping-canvas:layout",
+    JSON.stringify({
+      version: 1,
+      camera: { x: 12, y: 18, zoom: 1 },
+      theme: "light",
+      positions: {
+        "avatar-image": { x: 20, y: 30 },
+        "button-variants": { x: 80, y: 500 },
+      },
+    }),
+  )
+  render(<Workspace />)
+
+  for (const id of [
+    "input-placeholder-value",
+    "input-disabled-invalid",
+    "textarea-placeholder-value",
+    "textarea-disabled-invalid",
+  ]) {
+    const item = canvasItems.find((entry) => entry.id === id)
+    const node = document.querySelector(`[data-canvas-item="${id}"]`)
+    expect(item).toBeTruthy()
+    expect(node).toBeTruthy()
+    expect((node as HTMLElement).style.left).toBe(`${item?.x}px`)
+    expect((node as HTMLElement).style.top).toBe(`${item?.y}px`)
+  }
+
+  const savedButton = document.querySelector('[data-canvas-item="button-variants"]')
+  expect((savedButton as HTMLElement).style.left).toBe("80px")
+  expect((savedButton as HTMLElement).style.top).toBe("500px")
 })
 
 test("a broken saved layout still shows the registry", () => {
