@@ -7,7 +7,7 @@
     <title>Canvas</title>
     <script>
       try {
-        var raw = localStorage.getItem("prototyping-canvas:layout")
+        var raw = localStorage.getItem(__LAYOUT_STORAGE_KEY__)
         var data = raw ? JSON.parse(raw) : null
         if (data && data.version === 1 && data.theme === "dark") {
           document.documentElement.classList.add("dark")

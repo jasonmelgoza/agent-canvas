@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { createAgent } from "@ui-sdk/react/agent"
 import { beforeEach, expect, test, vi } from "vitest"
+import { LAYOUT_KEY } from "./layout-storage.ts"
 import { canvasItems } from "./registry.ts"
 import { Workspace } from "./workspace.tsx"
 
@@ -116,7 +117,7 @@ test("mounts every input and textarea preview", async () => {
 
 test("keeps saved avatar positions and shows new button previews", () => {
   localStorage.setItem(
-    "prototyping-canvas:layout",
+    LAYOUT_KEY,
     JSON.stringify({
       version: 1,
       camera: { x: 48, y: 32, zoom: 1 },
@@ -156,7 +157,7 @@ test("keeps saved avatar positions and shows new button previews", () => {
 
 test("shows new input and textarea previews when a saved layout predates them", () => {
   localStorage.setItem(
-    "prototyping-canvas:layout",
+    LAYOUT_KEY,
     JSON.stringify({
       version: 1,
       camera: { x: 12, y: 18, zoom: 1 },
@@ -189,7 +190,7 @@ test("shows new input and textarea previews when a saved layout predates them", 
 })
 
 test("a broken saved layout still shows the registry", () => {
-  localStorage.setItem("prototyping-canvas:layout", "{not json")
+  localStorage.setItem(LAYOUT_KEY, "{not json")
   render(<Workspace />)
   expect(screen.getByRole("button", { name: "Avatar · sizes" })).toBeTruthy()
 })
