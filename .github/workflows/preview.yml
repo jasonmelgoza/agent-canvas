@@ -1,0 +1,71 @@
+name: Preview
+
+on:
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - closed
+
+# contents: push gh-pages. pull-requests and issues: sticky preview comment.
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+# Shared with Pages so two publishes cannot push gh-pages at once.
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        if: github.event.action != 'closed'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install
+        if: github.event.action != 'closed'
+        run: npm ci
+
+      - name: Build
+        if: github.event.action != 'closed'
+        run: npm run build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/pr-preview/pr-${{ github.event.pull_request.number }}/
+
+      - name: Prepare the Pages root marker
+        if: github.event.action != 'closed'
+        run: |
+          mkdir -p pages-root
+          touch pages-root/.nojekyll
+
+      - name: Publish the Pages root marker
+        if: github.event.action != 'closed'
+        uses: JamesIves/github-pages-deploy-action@4a3abc783e1a24aeb44c16e869ad83caf6b4cc23 # v4.7.4
+        with:
+          folder: pages-root
+          branch: gh-pages
+          clean: false
+          force: false
+          commit-message: Ensure GitHub Pages serves static files
+
+      - name: Publish or remove the preview
+        uses: rossjrw/pr-preview-action@v1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: auto
+          comment: true
+          qr-code: false

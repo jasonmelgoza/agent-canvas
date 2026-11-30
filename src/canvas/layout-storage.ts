@@ -1,4 +1,6 @@
-export const LAYOUT_KEY = "prototyping-canvas:layout"
+import { layoutStorageKey } from "./layout-key.ts"
+
+export const LAYOUT_KEY = layoutStorageKey(import.meta.env.BASE_URL)
 
 export const MIN_ZOOM = 0.1
 export const MAX_ZOOM = 4

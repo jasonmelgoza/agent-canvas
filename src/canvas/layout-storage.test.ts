@@ -1,4 +1,9 @@
+/// <reference types="node" />
+
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
 import { describe, expect, test } from "vitest"
+import { layoutStorageKey, pagesBase, ROOT_LAYOUT_KEY } from "./layout-key.ts"
 import {
   LAYOUT_KEY,
   MAX_ZOOM,
@@ -8,6 +13,32 @@ import {
 } from "./layout-storage.ts"
 
 const ids = ["avatar-image", "avatar-initials"]
+
+describe("layoutStorageKey", () => {
+  test("keeps the local dev key and separates deployed bases", () => {
+    expect(pagesBase(undefined)).toBe("/")
+    expect(pagesBase("")).toBe("/")
+    expect(pagesBase("/")).toBe("/")
+    expect(pagesBase("agent-canvas")).toBe("/agent-canvas/")
+    expect(layoutStorageKey("/")).toBe(ROOT_LAYOUT_KEY)
+    expect(layoutStorageKey("/agent-canvas/")).toBe(
+      "prototyping-canvas:layout:/agent-canvas/",
+    )
+    expect(layoutStorageKey("/agent-canvas/pr-preview/pr-12")).toBe(
+      "prototyping-canvas:layout:/agent-canvas/pr-preview/pr-12/",
+    )
+    expect(layoutStorageKey("/agent-canvas/pr-preview/pr-12/")).not.toBe(
+      layoutStorageKey("/agent-canvas/pr-preview/pr-13/"),
+    )
+    expect(LAYOUT_KEY).toBe(layoutStorageKey(import.meta.env.BASE_URL))
+  })
+
+  test("the theme boot script waits for the build to inject the key", () => {
+    const html = readFileSync(join(process.cwd(), "index.html"), "utf8")
+    expect(html).toContain("localStorage.getItem(__LAYOUT_STORAGE_KEY__)")
+    expect(html).not.toContain(ROOT_LAYOUT_KEY)
+  })
+})
 
 describe("readLayout", () => {
   test("keeps a version 1 camera, theme, and known positions", () => {
