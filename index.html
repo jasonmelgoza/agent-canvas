@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/agent-canvas/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas</title>
+    <script>
+      try {
+        var raw = localStorage.getItem("prototyping-canvas:layout:/agent-canvas/")
+        var data = raw ? JSON.parse(raw) : null
+        if (data && data.version === 1 && data.theme === "dark") {
+          document.documentElement.classList.add("dark")
+          document.documentElement.style.colorScheme = "dark"
+        } else {
+          document.documentElement.style.colorScheme = "light"
+        }
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/agent-canvas/assets/index-IKMKjbKL.js"></script>
+    <link rel="stylesheet" crossorigin href="/agent-canvas/assets/index-DuMKPBFR.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
